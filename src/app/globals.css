@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/* Designsystem: Weiß, dunkles Grün als einziger Akzent. Haarlinien statt Schatten. */
+@theme {
+  --color-paper: #ffffff;
+  --color-surface: #ffffff;
+  --color-sunken: #f1f5f3;
+  --color-ink: #13211c;
+  --color-ink2: #52605a;
+  --color-ink3: #808d87;
+  --color-line: #dfe5e2;
+  --color-accent: #1f5c4d;
+  --color-accent-soft: #e4f0eb;
+  --color-ok: #2f9e74;
+  --color-ok-soft: #e3f4ec;
+  --color-warn: #b4761a;
+  --color-warn-soft: #f7efdd;
+  --color-bad: #c24b3f;
+  --color-bad-soft: #f8e8e5;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html, body { height: 100%; }
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .label {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-ink3);
+  }
+  .display { font-size: clamp(28px, 4vw, 44px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 500; }
+  .h2 { font-size: 19px; letter-spacing: -0.03em; font-weight: 700; }
+  .num { font-size: 30px; letter-spacing: -0.04em; font-weight: 700; line-height: 1; }
+  .input {
+    width: 100%; background: var(--color-surface); border: 1px solid var(--color-line);
+    border-radius: 6px; padding: 8px 10px; font-size: 14px; color: var(--color-ink);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .input:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-soft); }
+  .input[aria-invalid="true"] { border-color: var(--color-bad); }
+  .row-hover { transition: background 0.15s; }
+  .row-hover:hover { background: var(--color-sunken); }
+}
+
+@keyframes enter { from { transform: translateY(6px); } to { transform: none; } }
+@keyframes slide { from { transform: translateX(24px); } to { transform: none; } }
+.enter { animation: enter 0.28s ease-out both; }
+.slide { animation: slide 0.22s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .enter, .slide { animation: none; } }
+
+button, a, select, input[type="checkbox"] { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
